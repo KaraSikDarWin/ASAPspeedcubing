@@ -6,7 +6,7 @@
     <!-- Заголовок страницы -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="display-5">{{ title|default:"Сходки" }}</h1>
-        {% if user.is_authenticated %}
+        {% if user.is_staff %}
         <a href="{% url 'meet:add_meet' %}" class="btn btn-success">
             + Создать сходку
         </a>
@@ -29,10 +29,13 @@
                                         <span class='{% if mt.format_type.format_name == "Сходка" %} 
                                                 text-success 
                                                 {% elif mt.format_type.format_name == "Контест" %} 
-                                                text-info {% else %} 
+                                                text-info 
+                                                {% elif mt.format_type.format_name == "Соревнования" %}
+                                                text-danger 
+                                                {% else %} 
                                                 {% endif %}'>{{mt.format_type.format_name}}</span></strong> 
                                 {% endif %}<br>
-                                {% if user.is_authenticated %}
+                                {% if user.is_staff %}
                                 <strong>Статус: </strong>{% if mt.is_published %}<span class='text-success'>Опубликовано</span>{% else %}<span class='text-danger'>Не опубликовано</span>{% endif %}
                                 {% endif %}
                             </p>
@@ -40,7 +43,7 @@
                                 <a href="{% url 'meet:meet_detail' mt.id %}" class="btn btn-outline-primary btn-sm">
                                     Подробнее
                                 </a>
-                                {% if user.is_authenticated %}
+                                {% if user.is_staff %}
                                 {% if mt.format_type.format_name != 'Контест'%}
                                 {% endif %}
                                 

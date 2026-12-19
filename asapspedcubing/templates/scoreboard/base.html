@@ -1,0 +1,37 @@
+
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Scoreboard{% endblock %}</title>
+
+    {% bootstrap_css %}
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand"
+           href="{% url 'scoreboard:index' %}">
+            ASAP Speedcubing | Scoreboard
+        </a>
+    </div>
+</nav>
+
+<main class="container pb-5">
+    {% block content %}
+    {% endblock %}
+</main>
+
+{% bootstrap_javascript %}
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+</html>

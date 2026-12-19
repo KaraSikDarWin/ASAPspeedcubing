@@ -1,0 +1,88 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ meet.name }}</title>
+
+    <link rel="stylesheet"
+          href="{% static 'scoreboard/css/display.css' %}">
+
+    <script defer
+            src="{% static 'scoreboard/js/socket.js' %}">
+    </script>
+
+    <script defer
+            src="{% static 'scoreboard/js/display.js' %}">
+    </script>
+
+</head>
+
+<body data-meet-id="{{ meet.id }}">
+
+    <div id="audio-gate">
+
+        <button id="enable-audio" type="button">
+            Включить звук
+        </button>
+
+    </div>
+
+    <main id="display">
+
+        <!-- Заставка -->
+
+        <section id="logo-page">
+
+            <img id="logo-image"
+                 alt="Логотип соревнований"
+                 hidden>
+
+            <h1 id="meet-name">
+                {{ meet.name }}
+            </h1>
+
+        </section>
+
+        <!-- Страница группы -->
+
+        <section id="group-page" hidden>
+
+            <h1 id="group-title"></h1>
+
+            <div id="participants"
+                 class="results">
+            </div>
+
+            <h2 id="scramblers-title">
+                Скрамблёры
+            </h2>
+
+            <div id="scramblers"
+                 class="scramblers">
+            </div>
+
+        </section>
+
+    </main>
+
+    <audio id="anons-audio"
+           preload="auto"
+           src="{% static 'scoreboard/sounds/anons.mp3' %}">
+    </audio>
+
+    <audio id="last-audio"
+           preload="auto"
+           src="{% static 'scoreboard/sounds/last.mp3' %}">
+    </audio>
+
+</body>
+
+</html>

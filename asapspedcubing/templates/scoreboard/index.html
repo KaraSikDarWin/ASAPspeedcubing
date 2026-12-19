@@ -1,0 +1,47 @@
+
+{% extends "scoreboard/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+    <h1>Соревнования</h1>
+
+    <a class="btn btn-primary"
+       href="{% url 'scoreboard:create_meet' %}">
+        Создать соревнование
+    </a>
+</div>
+
+{% for meet in meets %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h3>{{ meet.name }}</h3>
+
+        <p>{{ meet.date|date:"d.m.Y" }}</p>
+
+        <a class="btn btn-primary"
+           href="{% url 'scoreboard:competition' meet.pk %}">
+            Настроить
+        </a>
+
+        <a class="btn btn-success"
+           href="{% url 'scoreboard:control' meet.pk %}">
+            Управление
+        </a>
+
+        <a class="btn btn-outline-dark"
+           target="_blank"
+           href="{% url 'scoreboard:display' meet.pk %}">
+            Экран
+        </a>
+
+    </div>
+</div>
+
+{% empty %}
+    <p>Соревнования отсутствуют.</p>
+{% endfor %}
+
+{% endblock %}

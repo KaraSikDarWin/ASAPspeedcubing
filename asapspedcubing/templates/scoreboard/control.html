@@ -1,0 +1,109 @@
+
+{% extends "scoreboard/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1>{{ meet.name }}</h1>
+
+<div id="connection-status"
+     class="alert alert-warning">
+    Подключение к серверу...
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <p>Сейчас на экране:</p>
+
+        <h2 id="current-page">Загрузка...</h2>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <button id="show-logo"
+                    class="btn btn-dark">
+                Заставка
+            </button>
+
+            <a class="btn btn-secondary"
+               href="{% url 'scoreboard:settings' meet.pk %}">
+                Настройки оформления
+            </a>
+
+            <a class="btn btn-primary"
+               target="_blank"
+               href="{% url 'scoreboard:display' meet.pk %}">
+                Открыть экран
+            </a>
+
+            <a class="btn btn-outline-secondary"
+               href="{% url 'scoreboard:competition' meet.pk %}">
+                Редактировать группы
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+<div id="control"
+     data-meet-id="{{ meet.pk }}">
+
+    {% for discipline in disciplines %}
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <h3>{{ discipline.discipline.name }}</h3>
+        </div>
+
+        <div class="card-body">
+
+            {% for round in discipline.scoreboard_rounds.all %}
+
+            <details open class="mb-3">
+
+                <summary class="h5">{{ round }}</summary>
+
+                {% for group in round.groups.all %}
+
+                <div class="group-card border rounded p-3 mb-2"
+                     data-group-id="{{ group.pk }}">
+
+                    <h5>{{ group.title }}</h5>
+
+                    <button class="btn btn-primary dropoff"
+                            data-group-id="{{ group.pk }}">
+                        Дропофф
+                    </button>
+
+                    <button class="btn btn-warning last-call"
+                            data-group-id="{{ group.pk }}"
+                            disabled>
+                        Последний вызов
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            </details>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{% static 'scoreboard/js/socket.js' %}"></script>
+<script src="{% static 'scoreboard/js/control.js' %}"></script>
+
+{% endblock %}

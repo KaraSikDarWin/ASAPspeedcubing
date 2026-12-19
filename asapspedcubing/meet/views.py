@@ -2,11 +2,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Meet, Discipline, RoundsOfDiscipline, Results, Competitors, MeetFile
 from contest.models import ResultsContest
 from .forms import MeetForm, DisciplineForm, RoundsOfDisciplineFormSet, ExcludeCompetitors, ResultsForm, IncludeCompetitors, MeetFileForm, MeetFileFormSet
-from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .serializers import ResultsSerializer
 from django.http import HttpResponse 
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -14,6 +13,7 @@ from django.core.paginator import Paginator
 from django.views.generic import CreateView, ListView, UpdateView, DeleteView
 from django.urls import reverse_lazy
 from contest.forms import ResultsContestForm
+from django.contrib.admin.views.decorators import staff_member_required
 
 def format_time(value):
     """
@@ -81,7 +81,7 @@ class CompetitorMixin:
     model = Competitors
 
 class CompetitorsActionsMixin:
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAdminUser]
     fields = '__all__'
     success_url = reverse_lazy('meet:competitors_list')
     template_name = 'meet/competitors/competitors_actions.html'
@@ -112,7 +112,7 @@ class DisciplinesMixin:
 
 
 class DisciplinesActionsMixin:
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAdminUser]
     fields = '__all__'
     success_url = reverse_lazy('meet:disciplines_list')
     template_name = 'meet/disciplines/disciplines_actions.html'
@@ -147,7 +147,7 @@ def list_competitors(request):
 
 def meet_detail(request, pk):
     meet = Meet.objects.get(pk=pk)
-    if (meet.format_type.format_name == 'Сходка'):
+    if (meet.format_type.format_name in ['Сходка', 'Соревнования']):
         results = Results.objects.filter(meet__pk=pk).select_related(
             'competitor', 'discipline').order_by('competitor__surname', 'discipline__name', 'round_number')
     elif (meet.format_type.format_name in ['Контест', 'Топ-кубик']):
@@ -296,7 +296,7 @@ def meet_detail(request, pk):
     return render(request, "meet/detail.html", context)
 
 
-@login_required
+@staff_member_required
 def manage_meet_files(request, pk):
     meet = get_object_or_404(Meet, pk=pk)
     
@@ -323,7 +323,7 @@ def manage_meet_files(request, pk):
     }
     return render(request, 'meet/manage_files.html', context)
 
-@login_required
+@staff_member_required
 def delete_meet_file(request, meet_pk, file_pk):
     """Удаление отдельного файла"""
     file = get_object_or_404(MeetFile, pk=file_pk, meet__pk=meet_pk)
@@ -338,7 +338,7 @@ def delete_meet_file(request, meet_pk, file_pk):
 
 
 
-@login_required
+@staff_member_required
 def add_meet(request, pk=None):
     if pk is not None:
         instance = get_object_or_404(Meet, pk=pk)
@@ -368,13 +368,13 @@ def add_meet(request, pk=None):
     }
     return render(request, 'meet/add_meet.html', context)
 
-@login_required
+@staff_member_required
 def disciplineList(request):
     disciplines = Discipline.objects.all()
     context = {"disciplines": disciplines}
     return render(request, "meet/disciplines.html", context)
 
-@login_required
+@staff_member_required
 def add_discipline(request):
     form = DisciplineForm(request.POST or None)
     context = {'form': form}
@@ -384,7 +384,7 @@ def add_discipline(request):
 
     return render(request, 'meet/add_discipline.html', context)
 
-@login_required
+@staff_member_required
 def edit_results(request, pk):
     meet = get_object_or_404(Meet, pk=pk)
 
@@ -458,7 +458,7 @@ def edit_results(request, pk):
     }
     return render(request, "meet/edit_results.html", context)
 
-@login_required
+@staff_member_required
 def delete_meet(request, pk):
     # Получаем объект модели или выбрасываем 404 ошибку.
     instance = get_object_or_404(Meet, pk=pk)
@@ -475,7 +475,7 @@ def delete_meet(request, pk):
     # Если был получен GET-запрос — отображаем форму.
     return render(request, 'meet/add_meet.html', context)
 
-@login_required
+@staff_member_required
 def change_result_status(request):
     if request.method == 'POST':
         if request.POST.get('action') == 'toggle_status':

@@ -48,6 +48,9 @@ MAX_UPLOAD_SIZE = 1045760
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',
+    'channels',
+    'scoreboard.apps.ScoreboardConfig',
     'django_select2',
     'rest_framework',
     'meet.apps.MeetConfig',
@@ -178,3 +181,11 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+ASGI_APPLICATION = 'asapspedcubing.asgi.application'
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}

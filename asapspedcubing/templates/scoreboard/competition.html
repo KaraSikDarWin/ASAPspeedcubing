@@ -1,0 +1,105 @@
+
+{% extends "scoreboard/base.html" %}
+
+{% block content %}
+
+<h1>{{ meet.name }}</h1>
+
+<div class="d-flex flex-wrap gap-2 my-4">
+
+    <a class="btn btn-primary"
+       href="{% url 'scoreboard:create_discipline' meet.pk %}">
+        Добавить дисциплину
+    </a>
+
+    <a class="btn btn-success"
+       href="{% url 'scoreboard:control' meet.pk %}">
+        Управление
+    </a>
+
+    <a class="btn btn-dark"
+       target="_blank"
+       href="{% url 'scoreboard:display' meet.pk %}">
+        Открыть экран
+    </a>
+
+    <a class="btn btn-secondary"
+       href="{% url 'scoreboard:settings' meet.pk %}">
+        Оформление
+    </a>
+
+</div>
+
+{% for discipline in disciplines %}
+
+<div class="card mb-4">
+
+    <div class="card-header">
+        <h3>{{ discipline.discipline.name }}</h3>
+
+        <a href="{% url 'scoreboard:create_round' discipline.pk %}"
+           class="btn btn-sm btn-outline-primary">
+            Добавить раунд
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        {% for round in discipline.scoreboard_rounds.all %}
+
+        <div class="border rounded p-3 mb-3">
+
+            <h4>{{ round }}</h4>
+
+            {% for group in round.groups.all %}
+
+            <div class="d-flex flex-wrap gap-2
+                        align-items-center border-bottom py-2">
+
+                <span class="me-auto">
+                    {{ group.title }}
+                </span>
+
+                <a class="btn btn-sm btn-warning"
+                   href="{% url 'scoreboard:edit_group' group.pk %}">
+                    Редактировать
+                </a>
+
+                <form method="post"
+                      action="{% url 'scoreboard:delete_group' group.pk %}"
+                      onsubmit="return confirm('Удалить группу?')">
+
+                    {% csrf_token %}
+
+                    <button class="btn btn-sm btn-danger">
+                        Удалить
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% empty %}
+                <p>Групп пока нет.</p>
+            {% endfor %}
+
+            <a class="btn btn-outline-primary mt-3"
+               href="{% url 'scoreboard:create_group' round.pk %}">
+                Добавить группу
+            </a>
+
+        </div>
+
+        {% empty %}
+            <p>Создайте раунды дисциплины.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% empty %}
+    <p>Добавьте первую дисциплину.</p>
+{% endfor %}
+
+{% endblock %}

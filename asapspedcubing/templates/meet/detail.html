@@ -15,7 +15,10 @@
                                         <span class='{% if meet.format_type.format_name == "Сходка" %} 
                                                 text-success 
                                                 {% elif meet.format_type.format_name == "Контест" %} 
-                                                text-info {% else %} 
+                                                text-info 
+                                                {% elif meet.format_type.format_name == "Соревнования" %}
+                                                text-danger
+                                                {% else %} 
                                                 {% endif %}'></strong>{{meet.format_type.format_name}}</span>
             {% if meet.locations %}
                     <br><strong>Место:</strong> {{ meet.locations }}
@@ -27,7 +30,7 @@
         </div>
         <div class="d-flex gap-2 flex-wrap">
           <a href="{% url 'meet:index' %}" class="btn btn-secondary">← Назад к списку</a>
-            {% if user.is_authenticated %}
+            {% if user.is_staff %}
             <a href="{% url 'meet:edit_meet' meet.id  %}?detail=1" class="btn btn-outline-secondary">Редактировать</a>  
             <a href="{% url 'meet:delete_meet' meet.id %}" class="btn btn-outline-danger">Удалить</a>
             
@@ -66,7 +69,7 @@
                                             {% endif %}
                                             <th class="table-warning">Среднее</th>
                                             <th class="table-success">Лучшее</th>
-                                            {% if user.is_authenticated and meet.format_type.format_name == 'Контест'%}
+                                            {% if user.is_staff and meet.format_type.format_name == 'Контест'%}
                                             <th class='adminActions'>Состояние</th>
                                             <th class='adminActions'>Действие</th>
                                             {% endif %}
@@ -74,13 +77,13 @@
                                     </thead>
                                     <tbody>
 
-                                        {% if user.is_authenticated == 0 %}
+                                        {% if user.is_staff == 0 %}
                                         {% for attempt in round.results %}
-                                          {% if attempt.is_published or meet.format_type.format_name == 'Сходка' %}
+                                          {% if attempt.is_published or meet.format_type.format_name == 'Сходка' or meet.format_type.format_name == 'Соревнования' %}
                                             
                                             <tr>
                                                 <td>{{forloop.counter}}</td>
-                                                {% if meet.format_type.format_name == 'Сходка' %}
+                                                {% if meet.format_type.format_name == 'Сходка' or meet.format_type.format_name == 'Соревнования' %}
                                                 <td>{{ attempt.competitor.name }} {{ attempt.competitor.surname }}</td>
                                                 {% elif meet.format_type.format_name == 'Контест' %}
                                                 <td>{{ attempt.competitor }}</td>
@@ -102,7 +105,7 @@
                                             {% for attempt in round.results %}                                
                                             <tr>
                                                 <td>{{forloop.counter}}</td>
-                                                {% if meet.format_type.format_name == 'Сходка' %}
+                                                {% if meet.format_type.format_name == 'Сходка' or meet.format_type.format_name == 'Соревнования' %}
                                                 <td>{{ attempt.competitor.name }} {{ attempt.competitor.surname }}</td>
                                                 {% elif meet.format_type.format_name == 'Контест' or meet.format_type.format_name == 'Топ-кубик' %}
                                                 <td>{{ attempt.competitor }}</td>
@@ -116,7 +119,7 @@
                                                 {% endif %}
                                                 <td class="table-warning">{{ attempt.average|default:"—" }}</td>
                                                 <td class="table-success">{{ attempt.best|default:"—" }}</td>
-                                                {% if user.is_authenticated and meet.format_type.format_name == 'Контест'%}
+                                                {% if user.is_staff and meet.format_type.format_name == 'Контест'%}
                                                 <td class='adminActions'>{% if attempt.is_published %}
                                                   <span class='btn btn-success'>Опубликовано</span>
                                                   {% else %}
@@ -138,7 +141,7 @@
                                         {% endfor %}
                                         {% endif %}
                                     </tbody>
-                                    {% if user.is_authenticated and meet.format_type.format_name == 'Контест'%}
+                                    {% if user.is_staff and meet.format_type.format_name == 'Контест'%}
                                     <tfoot class='adminActions'>
                                         <tr>
                                             <td colspan="100%">
@@ -168,7 +171,7 @@
                         Нет раундов для этой дисциплины.
                     </div>
                 {% endfor %}
-                {% if user.is_authenticated %}
+                {% if user.is_staff %}
                     <button type="button"
                     class="btn btn-warning"
                     onclick="downloadDiscipline(
@@ -202,7 +205,7 @@
                                 <th>Название</th>
                                 <th>Файл</th>
                                 <th>Дата загрузки</th>
-                                {% if user.is_authenticated %}
+                                {% if user.is_staff %}
                                 <th>Действия</th>
                                 {% endif %}
                             </tr>
@@ -218,7 +221,7 @@
                                 </td>
                                 <td>{{ file.uploaded_at|date:"d.m.Y H:i" }}</td>
                                 <td>
-                                    {% if user.is_authenticated %}
+                                    {% if user.is_staff %}
                                     <form method="post" action="{% url 'meet:delete_meet_file' meet.pk file.pk %}" 
                                           style="display: inline;">
                                         {% csrf_token %}
@@ -243,7 +246,7 @@
 </div>
 
 <!-- Боковая панель (сайтбар) -->
-  {% if meet.format_type.format_name == 'Сходка' and user.is_authenticated %}
+  {% if meet.format_type.format_name == 'Сходка' and user.is_staff or meet.format_type.format_name == 'Соревнования' and user.is_staff %}
   <div id="sidebar-block" class="card col-12 col-md-6 col-lg-2 m-0 m-lg-5 p-2 m-sm-0" style="display:block">
     <div class='container mb-2'>
         <button type='button' id='edit-span' class='btn' style='background: #0d6efd; color: white' onclick="switchToggle()">Добавить</button>

@@ -22,6 +22,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+     path('scoreboard/', include('scoreboard.urls')),
     path('', include("meet.urls", namespace="meet")),
     path('admin/', admin.site.urls),
     path('auth/logout/', LogoutView.as_view(next_page='login'), name='logout'),

@@ -5,9 +5,9 @@ from .models import ResultsContest
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.views.generic import UpdateView, DeleteView
-from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
 from django.urls import reverse_lazy
-
+from django.contrib.admin.views.decorators import staff_member_required
 
 def submit_result(request, pk):
     meet = get_object_or_404(Meet, pk=pk, format_type__format_name='Контест')
@@ -59,7 +59,7 @@ def submit_result(request, pk):
     return render(request, "contest/submit_result.html", context)
 
 class ResultContestUpdateView(UpdateView):
-    permisson_classes = [IsAuthenticated]
+    permisson_classes = [IsAdminUser]
     model = ResultsContest
     template_name = 'contest/contest_actions.html'
     fields = ['competitor', 'discipline', 'round_number', 'attempt_1', 'attempt_2', 'attempt_3', 'attempt_4', 'attempt_5']
@@ -70,7 +70,7 @@ class ResultContestUpdateView(UpdateView):
 
 
 class ResultContestDeleteView(DeleteView):
-    permisson_classes = [IsAuthenticated]
+    permisson_classes = [IsAdminUser]
     model = ResultsContest
     template_name = 'contest/contest_submit_delete.html'
 

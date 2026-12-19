@@ -1,0 +1,234 @@
+:root {
+
+    --background-color: #ffffff;
+    --text-color: #000000;
+
+    --title-size: 64px;
+    --participant-size: 48px;
+    --scrambler-size: 40px;
+
+    --font-family: Arial;
+    --font-weight: 700;
+
+    --row-spacing: 8px;
+    --text-align: center;
+
+    --scale: 1;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+}
+
+
+body {
+
+    background-color: var(--background-color);
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    color: var(--text-color);
+
+    font-family: var(--font-family), sans-serif;
+    font-weight: var(--font-weight);
+}
+
+
+/* Основной экран */
+
+#display {
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    overflow: hidden;
+}
+
+
+/* Заставка и страница группы */
+
+#logo-page,
+#group-page {
+
+    width: 100%;
+
+    flex-shrink: 0;
+
+    text-align: var(--text-align);
+}
+
+
+/* Заголовки */
+
+#group-title,
+#meet-name {
+
+    font-size: calc(
+        var(--title-size) * var(--scale)
+    );
+
+    line-height: 1.15;
+
+    margin: 0 0 calc(24px * var(--scale));
+
+    font-weight: inherit;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Участники */
+
+.results {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: calc(
+        var(--row-spacing) * var(--scale)
+    );
+
+    font-size: calc(
+        var(--participant-size) * var(--scale)
+    );
+
+    line-height: 1.15;
+}
+
+
+.participant-row {
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Заголовок скрамблёров */
+
+#scramblers-title {
+
+    font-size: calc(
+        var(--scrambler-size) * 1.15 * var(--scale)
+    );
+
+    line-height: 1.15;
+
+    margin:
+        calc(30px * var(--scale))
+        0
+        calc(12px * var(--scale));
+
+    font-weight: inherit;
+}
+
+
+/* Скрамблёры */
+
+.scramblers {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: calc(
+        var(--row-spacing) * var(--scale)
+    );
+
+    font-size: calc(
+        var(--scrambler-size) * var(--scale)
+    );
+
+    line-height: 1.15;
+}
+
+
+.scrambler-row {
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Логотип */
+
+#logo-image {
+
+    display: block;
+
+    max-width: 90%;
+    max-height: 80vh;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+}
+
+
+/* Окно включения звука */
+
+#audio-gate {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.85);
+}
+
+
+#enable-audio {
+
+    padding: 20px 40px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #000000;
+
+    font-size: 28px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+#enable-audio:hover {
+
+    background: #eeeeee;
+}
